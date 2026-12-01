@@ -69,10 +69,8 @@ def sr(B,sd,d,a,b,pl):
  ms=gn(B,sd)
  if not ms:return-99999+pl
  if d<=0:
-  v=ev(B,sd)
-  if v>=b:return v
-  a=max(a,v);ms=[m for m in ms if m[1]]
-  if not ms:return v
+  ms=[m for m in ms if m[1]]
+  if not ms:return ev(B,sd)
  def ok(m):
   s=m[1].bit_count()*10+m[3]*5+(8 if KL.get(pl)==m else 0)+(12 if e and m==e[3] else 0)
   return-s-HS.get((m[0][0],m[0][-1]),0)
