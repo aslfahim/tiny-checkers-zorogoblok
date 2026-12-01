@@ -31,12 +31,14 @@ def cp(B,sd,sq,kg,pa,cc):
  if not f and len(pa)>1:r.append((pa,cc,kg,0))
  return r
 def gn(B,sd):
- c=[];o=B[0]|B[1] if sd==0 else B[2]|B[3];b=o
+ c=[];o=B[0]|B[1] if sd==0 else B[2]|B[3];b=o;e=B[2]|B[3] if sd==0 else B[0]|B[1];O=o|e
  while b:
-  l=b&-b;s=l.bit_length()-1;b^=l
-  c+=cp(B,sd,s,(B[1]|B[3])>>s&1,(s,),0)
+  l=b&-b;s=l.bit_length()-1;b^=l;kg=(B[1]|B[3])>>s&1
+  for d in range(4) if kg else range(2) if sd==0 else range(2,4):
+   m=S[s][d];t=J[s][d]
+   if m>=0 and t>=0 and(e>>m)&1 and not(O>>t)&1:c+=cp(B,sd,s,kg,(s,),0);break
  if c:return c
- m=[];b=o;O=B[0]|B[1]|B[2]|B[3]
+ m=[];b=o
  while b:
   l=b&-b;s=l.bit_length()-1;b^=l;kg=(B[1]|B[3])>>s&1
   for d in range(4) if kg else range(2) if sd==0 else range(2,4):
@@ -46,24 +48,18 @@ def gn(B,sd):
 def ap(B,sd,v):
  p,cc,kg,cr=v;C=list(B);C[sd*2+(kg==1)]&=~(1<<p[0]);C[sd*2+(kg or cr)]|=1<<p[-1];C[2-sd*2]&=~cc;C[3-sd*2]&=~cc;return C
 def ev(B,sd):
- n=(B[0]|B[1]|B[2]|B[3]).bit_count();k=150+(24-n)*9;v=100*(B[0].bit_count()-B[2].bit_count())+k*(B[1].bit_count()-B[3].bit_count())
- b=B[0]
- while b:
-  l=b&-b;s=l.bit_length()-1;b^=l;v+=(s>>2)*3+(6 if s<4 else 0)
- b=B[2]
- while b:
-  l=b&-b;s=l.bit_length()-1;b^=l;v-=(7-(s>>2))*3+(6 if s>=28 else 0)
- if n<=8:
-  for i in(1,3):
-   b=B[i]
-   while b:
-    l=b&-b;s=l.bit_length()-1;b^=l;v+=(6-max(abs(((s&3)*2+((s>>2)&1))*2-7),abs((s>>2)*2-7)))*2*(1 if i==1 else-1)
+ n=(B[0]|B[1]|B[2]|B[3]).bit_count();k=150+(24-n)*9
+ v=100*(B[0].bit_count()-B[2].bit_count())+k*(B[1].bit_count()-B[3].bit_count())
+ v+=6*(B[0]&15).bit_count()-6*(B[2]&4026531840).bit_count()
+ for r in range(8):
+  m=15<<(4*r);v+=3*r*(B[0]&m).bit_count()-3*(7-r)*(B[2]&m).bit_count()
+ if n<=8:v+=8*((B[1]&417792).bit_count()-(B[3]&417792).bit_count())
  return v if sd==0 else-v
 TT={};KL={};HS={};N=[0]
 class X(Exception):pass
 def sr(B,sd,d,a,b,pl):
  N[0]+=1
- if N[0]>10000:raise X
+ if N[0]>6000:raise X
  k=(B[0],B[1],B[2],B[3],sd);e=TT.get(k)
  if e and e[0]>=d:
   if e[1]==0:return e[2]
